@@ -27,16 +27,10 @@ const categoryChart = document.getElementById("category-chart");
 let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
 let editId = null;
 
-
-// set current month 
-
 const today = new Date();
 const currentMonth =
     today.getFullYear() + "-" +String(today.getMonth() + 1).padStart(2, "0");
 monthFilter.value = currentMonth;
-
-
-// Add or update transaction 
 form.addEventListener("submit", function (e) {
      e.preventDefault();
 
@@ -45,9 +39,6 @@ form.addEventListener("submit", function (e) {
     const category = categoryInput.value;
     const date = dateInput.value;
     const description = descriptionInput.value.trim();
-
-
-    //error messages
 
     if (type === ""){
         showError("Please select transaction type.");
@@ -69,15 +60,10 @@ form.addEventListener("submit", function (e) {
         showError("Please enter a description.");
         return;
     }
-
-    // Update a transaction 
-
     if (editId !== null) {
-
         const transaction = transactions.find(function (item) {
             return item.id === editId;
  });
-
         transaction.type = type;
         transaction.amount = amount;
         transaction.category = category;
@@ -88,12 +74,8 @@ form.addEventListener("submit", function (e) {
         submitButton.textContent = "Add Transaction";
 
     } else {
-
-        // Add a new transaction 
-
-        transactions.push({
-
-            id: Date.now(),
+ transactions.push({
+     id: Date.now(),
             type: type,
             amount: amount,
             category: category,
@@ -107,18 +89,14 @@ form.addEventListener("submit", function (e) {
     monthFilter.value = currentMonth;
     displayTransactions();
 });
-
-//function for saving transaction
 function saveTransactions() {
     localStorage.setItem("transactions",JSON.stringify(transactions));
   updateSummarySections();
 
 }
-// Display the transactions 
 function displayTransactions() {
     transactionList.innerHTML = "";
     const filtered = transactions.filter(function (transaction) {
-
         if (
             typeFilter.value !== "all" &&
             transaction.type !== typeFilter.value
@@ -150,8 +128,6 @@ function displayTransactions() {
                 transaction.type === "income"
                     ? "+"
                     : "-";
-
-
             element.innerHTML = `
 
                 <div class="transaction-info">
@@ -167,8 +143,6 @@ function displayTransactions() {
                     ${sign} ₹${transaction.amount.toFixed(2)}
 
                 </div>
-
-
                 <div class="transaction-actions">
 
                     <button
@@ -178,28 +152,17 @@ function displayTransactions() {
                         Edit
 
                     </button>
-
-
                     <button
                         class="delete-button"
                         onclick="deleteTransaction(${transaction.id})">
-
                         Delete
-
-                    </button>
-
+                     </button>
                 </div>
-
             `;
             transactionList.appendChild(element);
-
         });}
-
 calculateSummary();
 }
-
-// Calculate total income, expenses and balance 
-
 function calculateSummary() {
     let income = 0;
     let expense = 0;
@@ -216,9 +179,6 @@ function calculateSummary() {
     totalExpense.textContent ="₹"+ expense.toFixed(2);
     balance.textContent ="₹" +(income-expense).toFixed(2);
 }
-
-// Deleting a transaction 
-
 function deleteTransaction(id) {
     if (
         !confirm(
@@ -234,9 +194,6 @@ function deleteTransaction(id) {
     saveTransactions();
     displayTransactions();
 }
-
-// Edit transaction 
-
 function editTransaction(id) {
     const transaction = transactions.find(function (item) {
         return item.id === id;
@@ -257,19 +214,11 @@ function editTransaction(id) {
         top: 0,
         behavior: "smooth"});
 }
-
-// Filters 
 typeFilter.addEventListener("change", displayTransactions);
 categoryFilter.addEventListener("change",displayTransactions);
-
-//  error 
-
 function showError(message) {
     errorMessage.textContent = message;
 }
-
-//Monthly summary 
-
 function calculateMonthlySummary() {
     const month = monthFilter.value;
 
@@ -292,16 +241,12 @@ function calculateMonthlySummary() {
 
                 expense = expense + transaction.amount;
  } }});
-
     monthlyIncome.textContent = "₹" + income.toFixed(2);
 
     monthlyExpense.textContent ="₹" + expense.toFixed(2);
 
     monthlyBalance.textContent= "₹" +(income - expense).toFixed(2);
 }
-
-// Category-wise expense chart 
-
 function displayCategoryChart() {
 
     categoryChart.innerHTML = "";
@@ -313,25 +258,19 @@ function displayCategoryChart() {
             }
             totals[transaction.category] =totals[transaction.category] + transaction.amount;
   } });
-
     const categories = Object.keys(totals);
     if (categories.length === 0) {
         categoryChart.innerHTML =
             `<p class="no-chart-data">
                 No expense data available.
             </p>`;
-
         return;}
-
-    //the highest expense 
     let highest = 0;
     categories.forEach(function (category) {
      if (totals[category] > highest) {
        highest = totals[category];
         }
-
     });
-    // bars 
     categories.forEach(function (category) {
         const amount = totals[category];
         const percent =(amount/highest)*100;
@@ -363,13 +302,11 @@ function displayCategoryChart() {
         categoryChart.appendChild(row);
  });
 }
-//changing month
 monthFilter.addEventListener("change",calculateMonthlySummary);
 
 function updateSummarySections() {
 calculateMonthlySummary();
     displayCategoryChart();
-
 }
 displayTransactions();
 updateSummarySections();
