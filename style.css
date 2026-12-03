@@ -31,7 +31,6 @@ header p {
     color: #6b7280;
 }
 
-/* top 3 cards */
 .summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -48,8 +47,6 @@ header p {
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
-
-/* colored strip on the left */
 .summary-card::before {
     content: "";
     position: absolute;
@@ -75,8 +72,6 @@ header p {
     font-weight: bold;
     color: #111827;
 }
-
-/* white boxes */
 .form-section,
 .monthly-section,
 .chart-section,
@@ -98,7 +93,6 @@ header p {
     margin-bottom: 22px;
 }
 
-/* form */
 #transaction-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -166,7 +160,6 @@ header p {
     font-size: 14px;
 }
 
-/* monthly */
 .month-selector {
     max-width: 250px;
     margin-bottom: 22px;
@@ -202,7 +195,6 @@ header p {
     color: #111827;
 }
 
-/* category chart */
 #category-chart {
     display: flex;
     flex-direction: column;
